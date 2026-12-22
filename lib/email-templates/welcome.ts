@@ -1,6 +1,5 @@
 import { BRAND, STYLES, emailShell, ctaButton, heading, paragraph, escapeHtml, textFooter } from "./_shared";
 import { DESTINATIONS_PHRASE } from "@/lib/destinations";
-import { REFERRAL_REWARD } from "@/lib/referral";
 import { getSiteUrl } from "@/lib/site";
 
 interface WelcomeEmailProps {
@@ -14,8 +13,6 @@ interface WelcomeEmailProps {
 
 const BENEFITS: [string, string][] = [
   ["Early access", "in before the public launch"],
-  ["50% off for life", "your founding rate, for as long as you stay a member"],
-  ["30-day free trial", "full access when we launch"],
   ["Jobs from employers that sponsor visas", `in ${DESTINATIONS_PHRASE}`],
 ];
 
@@ -26,9 +23,9 @@ export function welcomeEmail({ firstName, referralLink, memberUrl, unsubscribeUr
 
   const text = `Welcome, ${firstName}.
 
-Thanks for joining. You're now a VisaReady founding member, and your 50% discount is locked in for life.
+Thanks for joining. You're now a VisaReady founding member.
 
-FOUNDING MEMBER · 50% off for life
+FOUNDING MEMBER · You're on the list
 
 What you get
 ${BENEFITS.map(([t, d]) => `- ${t}: ${d}`).join("\n")}
@@ -36,7 +33,7 @@ ${BENEFITS.map(([t, d]) => `- ${t}: ${d}`).join("\n")}
 What happens next
 We're building VisaReady now. We'll email you before launch with your early-access link.
 
-In the meantime, share VisaReady with friends who are looking for work abroad. ${REFERRAL_REWARD}
+In the meantime, share VisaReady with friends who are looking for work abroad.
 
 Your personal link: ${referralLink}
 Share it from your member page: ${memberUrl}
@@ -50,12 +47,12 @@ ${textFooter(unsubscribeUrl)}`;
 
   const body = `
     ${heading("Welcome,", `${safeName}.`)}
-    ${paragraph(`Thanks for joining. You're now a VisaReady founding member, and your <strong style="color:${BRAND.blue};">50% discount is locked in for life</strong>.`)}
+    ${paragraph(`Thanks for joining. You're now a <strong style="color:${BRAND.blue};">VisaReady founding member</strong>.`)}
 
     <!-- Founding member card -->
     <div style="background:linear-gradient(135deg,#fef3c7 0%,${BRAND.goldSoft} 100%);border:1px solid rgba(200,154,60,0.4);border-radius:14px;padding:22px 24px;margin:26px 0;text-align:center;">
       <p style="margin:0 0 6px;font-family:${STYLES.BODY_FONT};font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${BRAND.blueDeep};">Founding Member</p>
-      <p style="margin:0;font-family:${STYLES.DISPLAY_FONT};font-weight:700;font-style:italic;font-size:28px;line-height:1.15;letter-spacing:-0.02em;color:${BRAND.ink};">50% off for life</p>
+      <p style="margin:0;font-family:${STYLES.DISPLAY_FONT};font-weight:700;font-style:italic;font-size:28px;line-height:1.15;letter-spacing:-0.02em;color:${BRAND.ink};">You're on the list</p>
     </div>
 
     <h2 style="margin:32px 0 14px;font-family:${STYLES.DISPLAY_FONT};font-weight:700;font-size:21px;letter-spacing:-0.02em;color:${BRAND.ink};">What you get</h2>
@@ -65,7 +62,7 @@ ${textFooter(unsubscribeUrl)}`;
 
     <h2 style="margin:32px 0 14px;font-family:${STYLES.DISPLAY_FONT};font-weight:700;font-size:21px;letter-spacing:-0.02em;color:${BRAND.ink};">What happens next</h2>
     ${paragraph("We're building VisaReady now. We'll email you before launch with your early-access link.")}
-    ${paragraph(`In the meantime, share VisaReady with friends who are looking for work abroad. ${REFERRAL_REWARD}`)}
+    ${paragraph(`In the meantime, share VisaReady with friends who are looking for work abroad.`)}
 
     <p style="margin:18px 0 0;font-family:${STYLES.BODY_FONT};font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:${BRAND.inkMute};">Your personal link</p>
     <p style="margin:6px 0 0;padding:12px 14px;background:${BRAND.bg};border:1px solid ${BRAND.rule};border-radius:10px;font-family:${STYLES.BODY_FONT};font-size:14px;word-break:break-all;">

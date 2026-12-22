@@ -19,7 +19,7 @@ export default function Hero() {
                 </h1>
                 <p className="hero-lede">
                   VisaReady brings African professionals jobs in {DESTINATIONS_PHRASE} from employers that
-                  sponsor visas. Join the waitlist free and get 50% off for life as a founding member.
+                  sponsor visas. Sign up for free, let us find your job.
                 </p>
               </div>
             </div>

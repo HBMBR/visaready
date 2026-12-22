@@ -33,6 +33,11 @@ export interface PendingSignup {
   agreedAt?: number | null;
   /** Version of the Terms / Privacy / Disclaimer they agreed to (lib/legal.ts) */
   termsVersion?: string | null;
+  /**
+   * When they ticked "share my profile and CV with employers" and sent the
+   * form (unix ms). Null if they left it unticked; missing in older links.
+   */
+  shareConsentAt?: number | null;
   /** Ad tags from the link they came in on (lib/utm.ts). Missing in older links. */
   utm?: Utm | null;
 }
@@ -116,6 +121,7 @@ export function openSignup(token: string): OpenResult {
       ref: payload.ref ?? null,
       agreedAt: typeof payload.agreedAt === "number" ? payload.agreedAt : null,
       termsVersion: typeof payload.termsVersion === "string" ? payload.termsVersion.slice(0, 32) : null,
+      shareConsentAt: typeof payload.shareConsentAt === "number" ? payload.shareConsentAt : null,
       utm: payload.utm ? cleanUtm(payload.utm) : null,
     },
   };

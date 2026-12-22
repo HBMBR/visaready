@@ -24,7 +24,7 @@ const ADVISERS: [string, string][] = [
 
 export default function DisclaimerPage() {
   return (
-    <ContentPage eyebrow="Disclaimer" title={<>What VisaReady <em>is and isn&apos;t.</em></>} updated="9 November 2026">
+    <ContentPage eyebrow="Disclaimer" title={<>What VisaReady <em>is and isn&apos;t.</em></>} updated="22 December 2026">
       <h2>1. Who we are</h2>
       <p>
         VisaReady is a job search and research platform built for professionals from Africa who want to work
@@ -35,8 +35,8 @@ export default function DisclaimerPage() {
       </p>
       <p>
         Applying from Africa often means extra steps: long waits for visa appointments, document legalisation,
-        proof of funds and English test requirements. VisaReady is designed around these realities, with prices in
-        local currencies, mobile money payments and information on the routes open to African passport holders.
+        proof of funds and English test requirements. VisaReady is designed around these realities, with
+        information on the routes open to African passport holders.
         Requirements differ by passport and destination, so always confirm what applies to you on the official
         government website.
       </p>

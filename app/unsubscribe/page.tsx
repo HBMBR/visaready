@@ -19,7 +19,7 @@ export default async function UnsubscribePage({ searchParams }: PageProps) {
 
   if (status === "done" || status === "invalid" || status === "error") {
     const msg = {
-      done: ["You're unsubscribed.", "You won't get any more emails from VisaReady. You're still on the list, and your founding member discount stays."],
+      done: ["You're unsubscribed.", "You won't get any more emails from VisaReady. You're still on the list."],
       invalid: ["That link didn't work.", "Please use the unsubscribe link from one of our emails, or write to support@visaready.co."],
       error: ["Something went wrong.", "Please try again, or write to support@visaready.co and we'll unsubscribe you."],
     }[status];
@@ -53,7 +53,7 @@ export default async function UnsubscribePage({ searchParams }: PageProps) {
               <h2 style={{ textAlign: "center", fontSize: 26 }}>Unsubscribe from VisaReady emails?</h2>
               <p>
                 We&apos;ll stop emailing <b>{maskEmail(member.email)}</b>, including your early-access link at launch.
-                Your founding member discount stays.
+                You&apos;ll stay on the list.
               </p>
               <form action="/api/unsubscribe" method="post" style={{ marginTop: 24 }}>
                 <input type="hidden" name="token" value={token} />

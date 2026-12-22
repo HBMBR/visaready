@@ -7,4 +7,4 @@
 //   Terms       app/terms/page.tsx
 //   Privacy     app/privacy/page.tsx
 //   Disclaimer  app/disclaimer/page.tsx
-export const LEGAL_VERSION = "2026-11-09";
+export const LEGAL_VERSION = "2026-12-22";

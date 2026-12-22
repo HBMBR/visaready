@@ -315,6 +315,19 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
                           no agreement
                         </span>
                       )}
+                      {r.shareConsentAt && (
+                        <span
+                          className="adm-tag adm-tag-ok"
+                          title={`Agreed to share their profile and CV with employers on ${fmtDate(r.shareConsentAt)}`}
+                        >
+                          can share
+                        </span>
+                      )}
+                      {!r.shareConsentAt && r.shareConsentWithdrawnAt && (
+                        <span className="adm-tag" title={`Withdrew agreement to share their profile with employers on ${fmtDate(r.shareConsentWithdrawnAt)}`}>
+                          sharing withdrawn
+                        </span>
+                      )}
                     </td>
                   </tr>
                 );

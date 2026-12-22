@@ -10,7 +10,7 @@ export function verificationEmail({ firstName, verifyUrl }: VerificationEmailPro
 
   const text = `Hi ${firstName},
 
-Thanks for joining the VisaReady waitlist. One quick step to become a founding member (50% off for life): confirm your email by clicking the link below. We don't save your details until you do.
+Thanks for joining the VisaReady waitlist. One quick step to become a founding member: confirm your email by clicking the link below. We don't save your details until you do.
 
 ${verifyUrl}
 
@@ -21,7 +21,7 @@ ${textFooter()}`;
 
   const body = `
     ${heading("One quick step,", safeName)}
-    ${paragraph(`Thanks for joining the waitlist. To become a <strong style="color:${BRAND.blue};">founding member (50% off for life)</strong>, please confirm that this email is yours. We don't save your details until you do.`)}
+    ${paragraph(`Thanks for joining the waitlist. To become a <strong style="color:${BRAND.blue};">founding member</strong>, please confirm that this email is yours. We don't save your details until you do.`)}
     ${ctaButton(verifyUrl, "Confirm My Email")}
     <p style="margin:24px 0 0;font-family:${STYLES.BODY_FONT};font-size:12.5px;color:${BRAND.inkMute};line-height:1.6;">
       Or paste this link into your browser:<br>

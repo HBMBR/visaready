@@ -11,10 +11,6 @@ const STEPS = [
     title: "Apply with your eyes open",
     body: "Understand the visa requirements before you apply, we provide clear guidance and links to the official rules.",
   },
-  {
-    title: "Locked-in pricing",
-    body: "Founding members get 50% off for life.",
-  },
 ];
 
 export default function HowItWorks() {
