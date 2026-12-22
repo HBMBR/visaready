@@ -4,7 +4,7 @@ import CookieConsent from "@/components/CookieConsent";
 import Tracking from "@/components/Tracking";
 import { DESTINATIONS_PHRASE } from "@/lib/destinations";
 
-const DESCRIPTION = `Jobs in ${DESTINATIONS_PHRASE} from employers that sponsor visas, for African professionals. Join the waitlist free and get 50% off for life as a founding member.`;
+const DESCRIPTION = `Jobs in ${DESTINATIONS_PHRASE} from employers that sponsor visas, for African professionals. Sign up for free, let us find your job.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://visaready.co"),

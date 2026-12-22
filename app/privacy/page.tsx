@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy Policy"
       title={<>How we use <em>your information.</em></>}
       lede="A plain-English summary of what we collect while VisaReady is in waitlist mode. Our full Privacy Policy will replace this page."
-      updated="7 November 2026"
+      updated="22 December 2026"
     >
       <h2>What we collect</h2>
       <ul>
@@ -24,6 +24,10 @@ export default function PrivacyPage() {
         <li>
           <strong>When you confirm your email:</strong> the time, your IP address and browser type, to protect the
           waitlist from abuse and fake referrals.
+        </li>
+        <li>
+          <strong>Sharing with employers:</strong> if you tick the box agreeing that we may share your profile and
+          CV with employers, the date and time you agreed. If you later withdraw, the date and time you withdrew.
         </li>
         <li>
           <strong>Referrals:</strong> if you joined through a friend&apos;s link, we record who referred you.
@@ -43,14 +47,32 @@ export default function PrivacyPage() {
 
       <h2>How we use it</h2>
       <ul>
-        <li>To keep your founding member place and 50% discount.</li>
+        <li>To keep your place on the waitlist as a founding member.</li>
         <li>To email you about VisaReady, including your early-access link before launch.</li>
         <li>To send you emails relevant to your profession and destination.</li>
         <li>To count referrals made through your personal link.</li>
+        <li>To share your profile with employers, but only if you have agreed (see below).</li>
       </ul>
       <p>
         We don&apos;t sell your information. Every email we send has an unsubscribe link, and you can unsubscribe at
         any time.
+      </p>
+
+      <h2>Sharing your profile with employers</h2>
+      <p>
+        We only share your profile with employers if you have ticked the box that says: &ldquo;I agree that
+        VisaReady may share my profile and CV with employers hiring for visa-sponsored roles.&rdquo; The box is
+        optional and starts unticked. If you don&apos;t tick it, we don&apos;t share your profile.
+      </p>
+      <p>
+        If you agree, we may share your name, contact details, nationality, the role you want, where you&apos;d
+        like to work and, if you give us one, your CV, with employers hiring for visa-sponsored roles. We
+        don&apos;t ask for a CV when you join the waitlist.
+      </p>
+      <p>
+        You can withdraw your agreement at any time on your <a href="/member">member page</a>, or by writing to{" "}
+        <a href="mailto:support@visaready.co">support@visaready.co</a>. From then on we stop sharing your profile.
+        We can&apos;t take back details an employer has already received.
       </p>
 
       <h2>Cookies and ads</h2>

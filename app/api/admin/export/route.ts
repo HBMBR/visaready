@@ -38,6 +38,7 @@ export async function GET(request: NextRequest) {
     "First name", "Last name", "Email", "Phone", "Nationality", "Nationality code", "Desired role", "Destination",
     "Referral code", "Confirmed referrals", "Referred by (email)", "Referral counted", "Unsubscribed (UTC)",
     "Agreed to Terms/Privacy/Disclaimer (UTC)", "Terms version",
+    "Agreed to share profile with employers (UTC)", "Withdrew sharing (UTC)",
     "utm_source", "utm_campaign", "utm_content", "utm_term",
     "Founder number", "Signed up (UTC)",
   ];
@@ -63,6 +64,8 @@ export async function GET(request: NextRequest) {
         cell(ts(r.unsubscribedAt)),
         cell(ts(r.termsAgreedAt)),
         cell(r.termsVersion),
+        cell(ts(r.shareConsentAt)),
+        cell(ts(r.shareConsentWithdrawnAt)),
         cell(r.utmSource),
         cell(r.utmCampaign),
         cell(r.utmContent),

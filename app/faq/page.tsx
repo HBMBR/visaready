@@ -2,17 +2,18 @@ import ContentPage from "@/components/ContentPage";
 
 export const metadata = {
   title: "FAQ — VisaReady",
-  description: "What VisaReady is and isn't, how visa sponsorship works, the waitlist, prices, sharing, and staying safe from job scams.",
+  description: "What VisaReady is and isn't, how visa sponsorship works, the waitlist, sharing, and staying safe from job scams.",
 };
 
 // Wording is from Darian's "FAQ - Visa Ready" doc. Keep it exactly as written:
 // it has been simplified for readers whose first language isn't English.
+// Dec 2026: all price, discount, free-trial and payment questions were removed
+// (the old section 4, and the "50% off" and referral-reward answers).
 
 const IS = [
   "A website that helps you find jobs abroad where the employer can sponsor your work visa",
   "Built for African professionals, in Africa or abroad, and open to anyone who needs a visa-sponsored job in the UK, Canada, Australia, New Zealand or the USA",
   "A place to learn what each work visa needs, with links to the official rules",
-  "A monthly membership, with a 30-day free trial",
 ];
 
 const IS_NOT = [
@@ -121,15 +122,7 @@ const SECTIONS: { title: string; items: Faq[] }[] = [
       },
       {
         q: "What is a founding member?",
-        a: "A founding member is someone who joins the waitlist before VisaReady opens. Founding members get 50% off the monthly price for life. This is our thank you for joining early.",
-      },
-      {
-        q: "What does “50% off for life” mean?",
-        a: "You pay half the normal monthly price. You keep this lower price for as long as you stay a member.",
-      },
-      {
-        q: "Do I need to do anything to keep my founding member price?",
-        a: "Yes, two small things. First, confirm your email address using the link we send you. Second, start your membership when VisaReady opens. We will email you when that happens.",
+        a: "A founding member is someone who joins the waitlist before VisaReady opens. Founding members get early access when VisaReady opens. This is our thank you for joining early.",
       },
       {
         q: "I didn't get the confirmation email. What do I do?",
@@ -146,61 +139,16 @@ const SECTIONS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "4. Prices, free trial and payment",
-    items: [
-      {
-        q: "How much will VisaReady cost?",
-        a: "VisaReady will be a low monthly membership, priced for African professionals and shown in your local money. It will cost far less than other visa job websites, and a tiny part of what many agents charge. We will share the price before launch.",
-      },
-      {
-        q: "How much do founding members pay?",
-        a: "Founding members pay half the normal price, for life. You will always see the exact price in your local money before you pay anything.",
-      },
-      {
-        q: "Will I have to pay before I know the price?",
-        a: "No, never. You will see the price, then get 30 days free. You only pay if you decide to stay.",
-      },
-      {
-        q: "Is there a free trial?",
-        a: "Yes. When VisaReady opens, you get 30 days free. You can use everything during the trial.",
-      },
-      {
-        q: "Why do you ask for my payment details for the free trial?",
-        a: "So your membership carries on without a break when the trial ends. We do not take any money during the 30 free days. We email you 3 days before the trial ends, so there are no surprises.",
-      },
-      {
-        q: "How can I pay?",
-        a: "With a bank card, and with mobile money in countries where we can offer it. We will show you the options for your country when VisaReady opens.",
-      },
-      {
-        q: "Can I cancel?",
-        a: "Yes, at any time, in your account. There is no contract. If you cancel during the free trial, you pay nothing.",
-      },
-      {
-        q: "What happens to my founding member price if I cancel?",
-        a: "You keep your founding member price for as long as you stay a member. If you cancel, you lose it. We will always tell you before this happens.",
-      },
-      {
-        q: "Can I get a refund?",
-        a: "No. VisaReady is a monthly membership, so we do not give refunds for a month you have already started. You can cancel at any time and keep using VisaReady until the end of the month you paid for. We email you 3 days before your free trial ends, so you can cancel before you pay. If we charge you by mistake, for example twice in one month, we will refund the extra payment. This does not affect any rights you have under the law in your country.",
-      },
-    ],
-  },
-  {
-    title: "5. Sharing with friends",
+    title: "4. Sharing with friends",
     items: [
       {
         q: "How do I share VisaReady with friends?",
         a: "After you confirm your email, you get your own link. Send it to friends on WhatsApp, Facebook, X or by email. When a friend joins using your link and confirms their email, it counts for you.",
       },
-      {
-        q: "Do I get anything for sharing?",
-        a: "Yes. We will reward members who bring friends, for example free months of VisaReady. We will share the full rewards soon.",
-      },
     ],
   },
   {
-    title: "6. Safety, scams and your data",
+    title: "5. Safety, scams and your data",
     items: [
       {
         q: "Is VisaReady a scam?",
@@ -256,7 +204,7 @@ const SECTIONS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "7. Contact us",
+    title: "6. Contact us",
     items: [
       {
         q: "How do I contact VisaReady?",

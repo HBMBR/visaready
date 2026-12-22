@@ -48,6 +48,8 @@ export default function SignupForm() {
   const [errorMsg, setErrorMsg] = useState("");
   const [badField, setBadField] = useState<SignupField | null>(null);
   const [agreed, setAgreed] = useState(false);
+  // Optional, and starts unticked: sharing with employers needs their own tick.
+  const [shareConsent, setShareConsent] = useState(false);
   const [sentTo, setSentTo] = useState("");
   const [ref, setRef] = useState<string | null>(null);
 
@@ -112,7 +114,7 @@ export default function SignupForm() {
       const res = await fetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, agreed, ref, utm: storedUtm() }),
+        body: JSON.stringify({ ...form, agreed, shareConsent, ref, utm: storedUtm() }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -184,7 +186,7 @@ export default function SignupForm() {
         Ready to elevate your career? Join <em>VisaReady</em> today.
       </h2>
       <p className="sub">
-        Free to join. Founding members lock in <b>50% off for life</b>. We&apos;ll email you a link to confirm — no spam, ever.
+        Sign up for free, let us find your job. We&apos;ll email you a link to confirm — no spam, ever.
       </p>
 
       <form className="signup-form" onSubmit={handleSubmit} autoComplete="on" noValidate>
@@ -287,6 +289,19 @@ export default function SignupForm() {
 
         <p className="form-disclaimer">{SHORT_DISCLAIMER}</p>
 
+        <label className="form-agree optional" htmlFor="shareConsent">
+          <input
+            id="shareConsent"
+            type="checkbox"
+            checked={shareConsent}
+            onChange={(e) => setShareConsent(e.target.checked)}
+          />
+          <span>
+            I agree that VisaReady may share my profile and CV with employers hiring for visa-sponsored roles.
+            I can withdraw this at any time.
+          </span>
+        </label>
+
         <label className={`form-agree${badField === "agreed" ? " invalid" : ""}`} htmlFor="agree">
           <input
             id="agree"
@@ -324,7 +339,7 @@ export default function SignupForm() {
         </button>
 
         {!agreed && status !== "error" && (
-          <p className="form-hint">Tick the box above to agree before you join.</p>
+          <p className="form-hint">Tick the Terms box above to agree before you join.</p>
         )}
 
         {status === "error" && <div className="form-error" role="alert">{errorMsg}</div>}

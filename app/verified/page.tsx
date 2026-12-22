@@ -31,12 +31,12 @@ export default async function VerifiedPage({ searchParams }: PageProps) {
             You&apos;re in{member ? <>, <em>{member.firstName}</em></> : null}!
           </h2>
           <p>
-            Your email is confirmed and you&apos;re a VisaReady founding member, with 50% off for life.
+            Your email is confirmed and you&apos;re a VisaReady founding member.
           </p>
 
           {member ? (
             <div className="share-block">
-              <h3>Share VisaReady and earn free months.</h3>
+              <h3>Share VisaReady with your friends.</h3>
               <ShareLinks link={referralUrl(member.referralCode)} text={SHARE_TEXT} />
             </div>
           ) : (

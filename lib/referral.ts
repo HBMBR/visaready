@@ -21,11 +21,8 @@ export function referralUrl(code: string): string {
   return `${getSiteUrl()}/?ref=${encodeURIComponent(code)}`;
 }
 
-// Must match the final ladder in "VisaReady Emails, Pricing and Referrals".
-export const REFERRAL_REWARD = "Refer 5 friends and you get a month free.";
-
 export const SHARE_TEXT =
-  "I've joined the VisaReady waitlist: jobs abroad from employers that sponsor visas, for African professionals. It's free to join, and founding members get 50% off for life.";
+  "I've joined the VisaReady waitlist: jobs abroad from employers that sponsor visas, for African professionals. It's free to join.";
 
 const SELF_REFERRAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 

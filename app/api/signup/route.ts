@@ -38,6 +38,8 @@ export async function POST(request: NextRequest) {
   const destination = String(body.destination ?? "").trim();
   const ref = cleanReferralCode(body.ref);
   const utm = cleanUtm(body.utm);
+  // Optional: only an explicit tick counts as consent to share with employers.
+  const shareConsent = body.shareConsent === true;
 
   // Same rules as the form, including the Terms / Privacy / Disclaimer box:
   // a request that skips the form still can't sign up without agreeing.
@@ -91,6 +93,9 @@ export async function POST(request: NextRequest) {
       // which version of the documents. Saved with them once they confirm.
       agreedAt: Date.now(),
       termsVersion: LEGAL_VERSION,
+      // The employer-sharing box is optional. If ticked, record when; if not,
+      // nothing is recorded and their profile must not be shared.
+      shareConsentAt: shareConsent ? Date.now() : null,
       utm,
     });
     const verifyUrl = `${getSiteUrl()}/api/verify?token=${encodeURIComponent(token)}`;

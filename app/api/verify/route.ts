@@ -129,13 +129,14 @@ async function createVerifiedSignup(
         }
       }
 
-      const { ref: _ref, agreedAt, termsVersion, utm, ...fields } = data;
+      const { ref: _ref, agreedAt, termsVersion, shareConsentAt, utm, ...fields } = data;
       const row = await tx.signup.create({
         data: {
           ...fields,
           ...audit,
           termsAgreedAt: agreedAt ? new Date(agreedAt) : null,
           termsVersion: termsVersion ?? null,
+          shareConsentAt: shareConsentAt ? new Date(shareConsentAt) : null,
           ...(utm ?? {}),
           founderNumber,
           referralCode: newReferralCode(),

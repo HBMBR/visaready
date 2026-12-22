@@ -45,6 +45,15 @@ model Signup {
   termsAgreedAt     DateTime?
   termsVersion      String?   @db.VarChar(32)
 
+  // Consent to share their profile and CV with employers hiring for
+  // visa-sponsored roles (the optional tick box on the sign-up form). When they
+  // ticked it and sent the form (or agreed later on their member page).
+  // Empty = no consent: don't share this person.
+  shareConsentAt    DateTime?
+  // Set when they withdraw that consent on their member page (shareConsentAt is
+  // cleared at the same time); cleared again if they later agree once more.
+  shareConsentWithdrawnAt DateTime?
+
   // Ad tags from the link they came in on (lib/utm.ts), e.g. meta / waitlist /
   // ad1-problem-photo / nigeria. Empty if they didn't come from a tagged link.
   utmSource         String?   @db.VarChar(100)
